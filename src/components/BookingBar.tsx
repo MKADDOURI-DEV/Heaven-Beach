@@ -1,7 +1,7 @@
 import { useLang } from '@/i18n/LangContext';
 import { useMemo, useState, type FormEvent } from 'react';
 import { Calendar, Users, Search, AlertCircle } from 'lucide-react';
-import { buildReservationUrl } from '@/config/booking';
+import { buildReservationUrl, buildNozoulUrl, NOZOUL_APARTMENT_URL } from '@/config/booking';
 
 const MS_PER_DAY = 86_400_000;
 const MAX_CHILD_AGE = 17;
@@ -15,6 +15,7 @@ export default function BookingBar() {
   const [checkIn, setCheckIn] = useState('');
   const [checkOut, setCheckOut] = useState('');
   const [adults, setAdults] = useState(2);
+  const [accommodationType, setAccommodationType] = useState<'hotel' | 'apartment'>('hotel');
   const [childrenAges, setChildrenAges] = useState<number[]>([]);
   const [status, setStatus] = useState<'idle' | 'error-dates' | 'error-guests' | 'error-child-age'>('idle');
 
@@ -58,14 +59,18 @@ export default function BookingBar() {
 
     // Go straight to the Nozoul booking engine — no internal availability
     // list step in between (WhatsApp fallback if Nozoul isn't configured).
-    const { url } = buildReservationUrl({
+    const details = {
       checkIn,
       checkOut,
       adults,
       children: childrenAges.length,
       childrenAges,
       nights,
-    });
+    };
+    const url =
+      accommodationType === 'apartment'
+        ? buildNozoulUrl(details, NOZOUL_APARTMENT_URL)
+        : buildReservationUrl(details).url;
     window.open(url, '_blank', 'noopener');
   };
 
@@ -131,6 +136,21 @@ export default function BookingBar() {
                     </div>
                   </div>
                 </div>
+              </div>
+
+              {/* Accommodation type */}
+              <div className="flex-1">
+                <label className="mb-1.5 block text-xs font-medium uppercase tracking-widest2 text-navy-500">
+                  {t.booking.accommodationType}
+                </label>
+                <select
+                  value={accommodationType}
+                  onChange={(e) => setAccommodationType(e.target.value as 'hotel' | 'apartment')}
+                  className="w-full rounded-xl border border-navy-200 bg-sand-50 px-3 py-3 text-sm text-navy-900 transition-colors focus:border-gold-400 focus:outline-none focus:ring-2 focus:ring-gold-400/20"
+                >
+                  <option value="hotel">{t.booking.typeHotel}</option>
+                  <option value="apartment">{t.booking.typeApartment}</option>
+                </select>
               </div>
 
               {/* Submit */}

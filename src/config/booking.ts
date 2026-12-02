@@ -9,6 +9,10 @@
 export const NOZOUL_BOOKING_URL =
   'https://heaven-beach.nozoul.ma/#/be/ddaa5d56-632c-4ad2-82b0-f4726e6396e9/book';
 
+// 1bis) Moteur Nozoul des APPARTEMENTS (URL exacte fournie par le client)
+export const NOZOUL_APARTMENT_URL =
+  'https://appt-heavens-beach.nozoul.ma/#/be/7a112ad2-cbd3-4c8e-94ef-36e8ced60dc4/book';
+
 // 2) WhatsApp de secours
 //    0767893121 → 212767893121
 export const WHATSAPP_NUMBER = '212767893121';
@@ -25,7 +29,10 @@ export interface ReservationDetails {
 /**
  * Construit l'URL Nozoul avec les dates/voyageurs pré-remplis.
  */
-export function buildNozoulUrl(details: ReservationDetails): string {
+export function buildNozoulUrl(
+  details: ReservationDetails,
+  baseUrl: string = NOZOUL_BOOKING_URL
+): string {
   const {
     checkIn,
     checkOut,
@@ -53,12 +60,12 @@ export function buildNozoulUrl(details: ReservationDetails): string {
   const query = params.toString();
 
   if (!query) {
-    return NOZOUL_BOOKING_URL;
+    return baseUrl;
   }
 
-  const separator = NOZOUL_BOOKING_URL.includes('?') ? '&' : '?';
+  const separator = baseUrl.includes('?') ? '&' : '?';
 
-  return `${NOZOUL_BOOKING_URL}${separator}${query}`;
+  return `${baseUrl}${separator}${query}`;
 }
 
 /**

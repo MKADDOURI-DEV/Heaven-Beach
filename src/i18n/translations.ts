@@ -55,6 +55,9 @@ export interface Translation {
     childAge: string;
     childLabel: string;
     yearsOld: string;
+    accommodationType: string;
+    typeHotel: string;
+    typeApartment: string;
   };
   about: {
     label: string;
@@ -175,6 +178,9 @@ export const translations: Record<Lang, Translation> = {
       childAge: 'Âge',
       childLabel: 'Enfant',
       yearsOld: 'ans',
+      accommodationType: 'Type d\'hébergement',
+      typeHotel: 'Hôtel',
+      typeApartment: 'Appartement',
     },
     about: {
       label: 'Bienvenue',
@@ -339,6 +345,9 @@ export const translations: Record<Lang, Translation> = {
       childAge: 'Age',
       childLabel: 'Child',
       yearsOld: 'yrs',
+      accommodationType: 'Accommodation type',
+      typeHotel: 'Hotel',
+      typeApartment: 'Apartment',
     },
     about: {
       label: 'Welcome',
@@ -503,6 +512,9 @@ export const translations: Record<Lang, Translation> = {
       childAge: 'العمر',
       childLabel: 'الطفل',
       yearsOld: 'سنة',
+      accommodationType: 'نوع الإقامة',
+      typeHotel: 'فندق',
+      typeApartment: 'شقة',
     },
     about: {
       label: 'مرحبًا',
