@@ -76,12 +76,12 @@ export default function BookingBar() {
 
   return (
     <section id="booking" className="relative z-20 -mt-10 px-5 sm:px-8 lg:px-12">
-      <div className="mx-auto max-w-5xl">
+      <div className="mx-auto max-w-6xl">
         <div className="rounded-2xl border border-navy-100 bg-white p-5 shadow-2xl shadow-navy-900/10 sm:p-6 lg:p-8">
           <form onSubmit={handleSubmit} className="flex flex-col gap-4">
             <div className="flex flex-col gap-4 lg:flex-row lg:items-end">
               {/* Check-in */}
-              <div className="flex-1">
+              <div className="min-w-0 flex-1">
                 <label className="mb-1.5 block text-xs font-medium uppercase tracking-widest2 text-navy-500">
                   {t.booking.checkIn}
                 </label>
@@ -98,7 +98,7 @@ export default function BookingBar() {
               </div>
 
               {/* Check-out */}
-              <div className="flex-1">
+              <div className="min-w-0 flex-1">
                 <label className="mb-1.5 block text-xs font-medium uppercase tracking-widest2 text-navy-500">
                   {t.booking.checkOut}
                 </label>
@@ -115,7 +115,7 @@ export default function BookingBar() {
               </div>
 
               {/* Guests */}
-              <div className="flex-1 lg:flex-[1.6]">
+              <div className="min-w-0 flex-1 lg:flex-[1.5]">
                 <label className="mb-1.5 block text-xs font-medium uppercase tracking-widest2 text-navy-500">
                   {t.booking.guests}
                 </label>
@@ -139,8 +139,8 @@ export default function BookingBar() {
               </div>
 
               {/* Accommodation type */}
-              <div className="flex-1">
-                <label className="mb-1.5 block text-xs font-medium uppercase tracking-widest2 text-navy-500">
+              <div className="min-w-0 flex-1 lg:flex-[1.1]">
+                <label className="mb-1.5 block whitespace-nowrap text-xs font-medium uppercase tracking-widest text-navy-500">
                   {t.booking.accommodationType}
                 </label>
                 <select
@@ -154,7 +154,7 @@ export default function BookingBar() {
               </div>
 
               {/* Submit */}
-              <button type="submit" className="btn-primary w-full justify-center whitespace-nowrap lg:w-auto lg:px-8">
+              <button type="submit" className="btn-primary w-full justify-center whitespace-nowrap lg:w-auto lg:shrink-0 lg:px-6 lg:tracking-widest">
                 <Search className="h-4 w-4" />
                 {t.booking.checkAvailability}
               </button>
